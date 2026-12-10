@@ -1,195 +1,131 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+    <meta name="description" content="Portfólio de Gustavo Santinho, desenvolvedor Full-Stack. Conheça minhas habilidades, projetos e formas de contato.">
+    <link rel="icon" href="assets/imgs/ghls.png">
     <link rel="stylesheet" href="assets/static/style.css">
-    <link href='https://unpkg.com/boxicons@2.1.1/css/boxicons.min.css' rel='stylesheet'>
-
+    <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.1/css/boxicons.min.css">
     <title>Gustavo Santinho</title>
+    <script type="module" src="assets/script/script.js"></script>
 </head>
 <body>
-    <nav class="sidebar close">
+    <a class="skip-link" href="#main" data-i18n="skipContent">Pular para o conteúdo</a>
+    <nav class="sidebar close" aria-label="Navegação principal" data-i18n-aria-label="navigation">
         <header>
             <div class="image-text">
-                <span class="image">
-                    <img src="assets/imgs/foto-perfil.jpeg" alt="">
-                </span>
-
-                <div class="text logo-text">
+                <img class="profile-image" src="assets/imgs/foto-perfil.jpeg" alt="" width="50" height="50">
+                <div class="logo-text">
                     <span class="name">Gustavo Santinho</span>
-                    <span class="profession">Full-Stack Developer</span>
+                    <span class="profession" data-i18n="profession">Desenvolvedor Full-Stack</span>
                 </div>
             </div>
-
-            <i class='bx bx-chevron-right toggle'></i>
+            <button class="toggle" type="button" aria-controls="sidebar-menu" aria-expanded="false" aria-label="Expandir menu">
+                <i class="bx bx-chevron-right" aria-hidden="true"></i>
+            </button>
         </header>
-
-        <div class="menu-bar">
-            <div class="menu">
-                <ul class="menu-links">
-                    <li class="nav-link">
-                        <a href="#top">
-                            <i class='bx bx-home-alt icon'></i>
-                            <span class="text nav-text">Home</span>
-                        </a>
-                    </li>
-
-                    <li class="nav-link">
-                        <a href="#about">
-                            <i class='bx bx-user icon'></i>
-                            <span class="text nav-text">About</span>
-                        </a>
-                    </li>
-
-                    <li class="nav-link">
-                        <a href="#resume">
-                            <i class='bx bx-file-blank icon'></i>
-                            <span class="text nav-text">Skills</span>
-                        </a>
-                    </li>
-
-                    <li class="nav-link">
-                        <a href="#projects">
-                            <i class='bx bx-folder icon' ></i>
-                            <span class="text nav-text">Projects</span>
-                        </a>
-                    </li>
-
-                    <li class="nav-link">
-                        <a href="#footer">
-                            <i class='bx bx-envelope icon' ></i>
-                            <span class="text nav-text">Contact</span>
-                        </a>
-                    </li>
-
-                    <li class="nav-link">
-                        <a href="#" id="language-switch">
-                            <i class='bx bx-globe icon'></i>
-                            <span class="text nav-text">Português</span>
-                        </a>
-                    </li>
-                </ul>
-            </div>
-
-            <div class="bottom-content">
-                <li class="mode">
-                    <div class="sun-moon">
-                        <i class='bx bx-moon icon moon'></i>
-                        <i class='bx bx-sun icon sun'></i>
-                    </div>
-                    <span class="mode-text text">Dark mode</span>
-
-                    <div class="toggle-switch">
-                        <span class="switch"></span>
-                    </div>
-                </li>
-                
-            </div>
+        <div class="menu-bar" id="sidebar-menu">
+            <ul class="menu-links">
+                <li><a href="#top"><i class="bx bx-home-alt icon" aria-hidden="true"></i><span class="nav-text" data-i18n="home">Início</span></a></li>
+                <li><a href="#about"><i class="bx bx-user icon" aria-hidden="true"></i><span class="nav-text" data-i18n="about">Sobre</span></a></li>
+                <li><a href="#resume"><i class="bx bx-file-blank icon" aria-hidden="true"></i><span class="nav-text" data-i18n="skills">Habilidades</span></a></li>
+                <li><a href="#projects"><i class="bx bx-folder icon" aria-hidden="true"></i><span class="nav-text" data-i18n="projects">Projetos</span></a></li>
+                <li><a href="#footer"><i class="bx bx-envelope icon" aria-hidden="true"></i><span class="nav-text" data-i18n="contact">Contato</span></a></li>
+                <li><button type="button" id="language-switch" lang="en"><i class="bx bx-globe icon" aria-hidden="true"></i><span class="nav-text" data-i18n="langLabel">English</span></button></li>
+            </ul>
+            <button type="button" class="mode" aria-pressed="false">
+                <i class="bx bx-moon icon" aria-hidden="true"></i>
+                <span class="nav-text mode-text">Modo escuro</span>
+                <span class="switch" aria-hidden="true"></span>
+            </button>
         </div>
-
     </nav>
 
-    <main class="home">
-        <section id="top" class="text">
+    <main class="home" id="main" tabindex="-1">
+        <section id="top" aria-labelledby="name">
             <div class="container">
-                <h2>Gustavo Henrique Lourenço Santinho</h2>
-                <p>
-                    I'm 
-                    <span class="typed-container">
-                        <span class="typed" data-typed-items="creating bugs since 2020., Full-Stack developer."></span>
-                    </span>
+                <h1 id="name">Gustavo Henrique Lourenço Santinho</h1>
+                <p class="hero-description">
+                    <span class="sr-only" data-i18n="profession">Desenvolvedor Full-Stack</span>
+                    <span class="typed" aria-hidden="true">Criando bugs desde 2020.</span>
                 </p>
             </div>
         </section>
 
-        <section id="about" class="text">
+        <section id="about" aria-labelledby="about-title">
             <div class="content">
-                <h2 class="text_about">About</h2>
-                <p class="text_container">
-                    My name is Gustavo Henrique Lourenço Santinho, and I graduated in Systems Analysis and Development from Universidade Nove de Julho in 07/2022. During my time at the university, I learned: Software Programming and Development, Fundamentals of Programming, Web Development, Database Management, Software Engineering, Systems Architecture, Information Security, and Systems Analysis.
-                </p>
-                <p class="text_container_info" style="margin-top: 15px;">
-                    I have professional experience in fullstack development using Python since 2022, when I started at DiSantinni. I work on creating software using Python for internal optimizations or analyses. My biggest project was a shift scheduling calculator, which generated automatic schedules according to the hour balance of each attendant in the database and the response from the CPLEX solver.
-                </p><br>
-
-                <h2 class="text_info">Information</h2>
-                <ul id="info">
-                    <li><i class='bx bx-chevron-right' id="birthday_text"></i><strong>Birthday: </strong>03/10/2002</li>
-                    <li><i class='bx bx-chevron-right' id="age_text"></i><strong>Age: </strong><span id="age"></span></li>
-                    <li><i class='bx bx-chevron-right' id="phone_text"></i><strong>Phone: </strong>+5511987670355</li>
-                    <li><i class='bx bx-chevron-right' id="email_text"></i><strong>E-mail: </strong>gustavohls.dev@gmail.com</li>
-                    <li><i class='bx bx-chevron-right' id="country_text"></i><strong>Country: </strong>Brasil</li>
-                    <li><i class='bx bx-chevron-right' id="city_text"></i><strong>City: </strong>São Paulo</li>
+                <h2 id="about-title" data-i18n="about">Sobre</h2>
+                <p data-i18n="textContainer">Meu nome é Gustavo Henrique Lourenço Santinho e me formei em Análise e Desenvolvimento de Sistemas pela Universidade Nove de Julho em 07/2022. Durante meu tempo na universidade, aprendi: Programação e Desenvolvimento de Software, Fundamentos de Programação, Desenvolvimento Web, Gerenciamento de Banco de Dados, Engenharia de Software, Arquitetura de Sistemas, Segurança da Informação e Análise de Sistemas.</p>
+                <p data-i18n="textContainerInfo">Tenho experiência profissional em desenvolvimento fullstack com Python desde 2022, quando comecei na DiSantinni. Trabalho na criação de softwares em Python voltados para otimizações internas ou análises. Meu maior projeto foi uma calculadora de escala de atendentes, que gerava escalas automáticas de acordo com o saldo de horas de cada atendente no banco de dados e a resposta do solucionador CPLEX.</p>
+                <h3 data-i18n="textInfo">Informações</h3>
+                <ul id="info" class="info-list">
+                    <li><strong data-i18n="birthdayText">Data de nascimento:</strong> <time id="birthday" datetime="2002-03-10">10/03/2002</time></li>
+                    <li><strong data-i18n="ageText">Idade:</strong> <span id="age"></span></li>
+                    <li><strong data-i18n="phoneText">Telefone:</strong> <a href="tel:+5511987670355">+55 11 98767-0355</a></li>
+                    <li><strong data-i18n="emailText">E-mail:</strong> <a href="mailto:gustavohls.dev@gmail.com">gustavohls.dev@gmail.com</a></li>
+                    <li><strong data-i18n="countryText">País:</strong> <span data-i18n="country">Brasil</span></li>
+                    <li><strong data-i18n="cityText">Cidade:</strong> São Paulo</li>
                 </ul>
-
             </div>
         </section>
 
-        <section id="resume" class="text">
+        <section id="resume" aria-labelledby="skills-title">
             <div class="content">
-                <h2 class="text_skills">Skills</h2><br>
-                <div class="resume_content">
-                    <div class="frontend">
-                        <h3>Frontend</h3><br>
-                        
-                        <span class="skill"><span>HTML, CSS & JavaScript</span></span><br>
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" height="25" alt="html5 logo"  />
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" height="25" alt="css3 logo"  />
-                        <img src="https://devicon-website.vercel.app/api/javascript/original.svg" height="25" alt="javascript logo"  /><br><br>
-        
-                        <span class="skill"><span>Django</span></span><br>
-                        <img src="https://devicon-website.vercel.app/api/django/plain.svg" height="25" alt="django logo" /><br><br>
-        
-                        <span class="skill"><span>Laravel</span></span><br>
-                        <img src="https://devicon-website.vercel.app/api/laravel/plain.svg" height="25" alt="laravel logo" /><br><br>
-        
-                        <span class="skill"><span>React</span></span><br>
-                        <img src="https://devicon-website.vercel.app/api/react/original.svg" height="25" alt="react logo"  /><br><br>
-        
-                        <span class="skill"><span>Spring</span></span><br>
-                        <img src="https://devicon-website.vercel.app/api/spring/original.svg" height="25" alt="spring logo" /><br><br>
-        
+                <h2 id="skills-title" data-i18n="skills">Habilidades</h2>
+                <div class="resume-content">
+                    <div>
+                        <h3 data-i18n="frontend">Front-end</h3>
+                        <ul class="skill-list">
+                            <li>HTML, CSS &amp; JavaScript
+                                <span class="skill-icons" aria-hidden="true">
+                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" width="25" height="25" alt="" loading="lazy">
+                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" width="25" height="25" alt="" loading="lazy">
+                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" width="25" height="25" alt="" loading="lazy">
+                                </span>
+                            </li>
+                            <li>React <span class="skill-icons" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" width="25" height="25" alt="" loading="lazy"></span></li>
+                        </ul>
                     </div>
-            
-                    <div class="backend">
-                    
-                        <h3>Backend</h3><br>
-                            <span class="skill"><span>JavaScript</span></span><br>
-                            <img src="https://devicon-website.vercel.app/api/javascript/original.svg" height="25" alt="javascript logo"  /><br><br>
-            
-                            <span class="skill"><span>Python</span></span><br>
-                            <img src="https://devicon-website.vercel.app/api/python/original.svg" height="25" alt="python logo" /><br><br>
-            
-                            <span class="skill"><span>PHP</span></span><br>
-                            <img src="https://devicon-website.vercel.app/api/php/original.svg" height="25" alt="php logo" /><br><br>
-            
-                            <span class="skill"><span>Java</span></span><br>
-                            <img src="https://devicon-website.vercel.app/api/java/original.svg" height="25" alt="java logo" /><br><br>
-            
-                            <span class="skill"><span>C#</span></span><br>
-                            <img src="https://devicon-website.vercel.app/api/csharp/original.svg" height="25" alt="csharp logo" /><br><br>
+                    <div>
+                        <h3 data-i18n="backend">Back-end e frameworks</h3>
+                        <ul class="skill-list">
+                            <li>JavaScript <span class="skill-icons" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" width="25" height="25" alt="" loading="lazy"></span></li>
+                            <li>Python / Django <span class="skill-icons" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" width="25" height="25" alt="" loading="lazy"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/django/django-plain.svg" width="25" height="25" alt="" loading="lazy"></span></li>
+                            <li>PHP / Laravel <span class="skill-icons" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg" width="25" height="25" alt="" loading="lazy"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/laravel/laravel-original.svg" width="25" height="25" alt="" loading="lazy"></span></li>
+                            <li>Java / Spring <span class="skill-icons" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" width="25" height="25" alt="" loading="lazy"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg" width="25" height="25" alt="" loading="lazy"></span></li>
+                            <li>C# <span class="skill-icons" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/csharp/csharp-original.svg" width="25" height="25" alt="" loading="lazy"></span></li>
+                        </ul>
                     </div>
-                </div>
-        </section>
-
-        <section id="projects" class="text">
-            <div class="content">
-                <h2 class="text_projects">Projects</h2>
-                <div class="projects-container">
-                    <div id="github-projects" class="projects-grid"></div>
                 </div>
             </div>
         </section>
 
+        <section id="projects" aria-labelledby="projects-title">
+            <div class="content">
+                <h2 id="projects-title" data-i18n="projects">Projetos</h2>
+                <p data-i18n="projectsIntro">Repositórios públicos do GitHub. As descrições são exibidas no idioma original de cada projeto.</p>
+                <p id="projects-status" role="status" data-i18n="loadingProjects">Carregando projetos…</p>
+                <button id="retry-projects" class="action-button" type="button" hidden data-i18n="retry">Tentar novamente</button>
+                <div id="github-projects" class="projects-grid" aria-busy="true"></div>
+                <a class="github-link" href="https://github.com/gusthls" target="_blank" rel="noopener noreferrer" data-i18n="viewGithub">Ver perfil no GitHub</a>
+                <noscript>Ative o JavaScript para carregar a lista de projetos. / Enable JavaScript to load the project list.</noscript>
+            </div>
+        </section>
+
+        <footer id="footer" class="footer" aria-labelledby="contact-title">
+            <div class="content">
+                <h2 id="contact-title" data-i18n="contact">Contato</h2>
+                <ul class="contact-links">
+                    <li><a href="mailto:gustavohls.dev@gmail.com"><i class="bx bx-envelope" aria-hidden="true"></i> <span data-i18n="emailText">E-mail:</span> gustavohls.dev@gmail.com</a></li>
+                    <li><a href="tel:+5511987670355"><i class="bx bx-phone" aria-hidden="true"></i> <span data-i18n="phoneText">Telefone:</span> +55 11 98767-0355</a></li>
+                    <li><a href="https://github.com/gusthls" target="_blank" rel="noopener noreferrer"><i class="bx bxl-github" aria-hidden="true"></i> GitHub</a></li>
+                </ul>
+            </div>
+        </footer>
     </main>
-
-    <a href="#top" class="back-to-top">
-        <i class='bx bx-up-arrow-alt'></i>
+    <a href="#top" class="back-to-top" hidden aria-label="Voltar ao topo" data-i18n-aria-label="backToTop">
+        <i class="bx bx-up-arrow-alt" aria-hidden="true"></i>
     </a>
-
-    <script src="assets/script/script.js"></script>
 </body>
 </html>
