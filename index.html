@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Portfólio de Gustavo Santinho, desenvolvedor Full-Stack. Conheça minhas habilidades, projetos e formas de contato.">
+    <meta name="description" content="Portfólio de Gustavo Santinho, desenvolvedor Full-Stack com foco em Angular, Spring Boot e Google Cloud (GCP).">
     <link rel="icon" href="assets/imgs/ghls.png">
     <link rel="stylesheet" href="assets/static/style.css">
     <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.1/css/boxicons.min.css">
@@ -41,6 +41,7 @@
             </button>
         </div>
     </nav>
+    <div id="sidebar-tooltip" class="sidebar-tooltip" role="tooltip" hidden></div>
 
     <main class="home" id="main" tabindex="-1">
         <section id="top" aria-labelledby="name">
@@ -56,13 +57,12 @@
         <section id="about" aria-labelledby="about-title">
             <div class="content">
                 <h2 id="about-title" data-i18n="about">Sobre</h2>
-                <p data-i18n="textContainer">Meu nome é Gustavo Henrique Lourenço Santinho e me formei em Análise e Desenvolvimento de Sistemas pela Universidade Nove de Julho em 07/2022. Durante meu tempo na universidade, aprendi: Programação e Desenvolvimento de Software, Fundamentos de Programação, Desenvolvimento Web, Gerenciamento de Banco de Dados, Engenharia de Software, Arquitetura de Sistemas, Segurança da Informação e Análise de Sistemas.</p>
-                <p data-i18n="textContainerInfo">Tenho experiência profissional em desenvolvimento fullstack com Python desde 2022, quando comecei na DiSantinni. Trabalho na criação de softwares em Python voltados para otimizações internas ou análises. Meu maior projeto foi uma calculadora de escala de atendentes, que gerava escalas automáticas de acordo com o saldo de horas de cada atendente no banco de dados e a resposta do solucionador CPLEX.</p>
+                <p data-i18n="textContainer">Sou desenvolvedor Full-Stack com foco em Angular, Spring Boot e Google Cloud (GCP). Desde 2022, desenvolvo aplicações e soluções para otimizar processos.</p>
                 <h3 data-i18n="textInfo">Informações</h3>
                 <ul id="info" class="info-list">
                     <li><strong data-i18n="birthdayText">Data de nascimento:</strong> <time id="birthday" datetime="2002-03-10">10/03/2002</time></li>
                     <li><strong data-i18n="ageText">Idade:</strong> <span id="age"></span></li>
-                    <li><strong data-i18n="phoneText">Telefone:</strong> <a href="tel:+5511987670355">+55 11 98767-0355</a></li>
+                    <li><strong data-i18n="phoneText">Telefone:</strong> <a href="tel:+5511974542002">+55 11 97454-2002</a></li>
                     <li><strong data-i18n="emailText">E-mail:</strong> <a href="mailto:gustavohls.dev@gmail.com">gustavohls.dev@gmail.com</a></li>
                     <li><strong data-i18n="countryText">País:</strong> <span data-i18n="country">Brasil</span></li>
                     <li><strong data-i18n="cityText">Cidade:</strong> São Paulo</li>
@@ -74,27 +74,34 @@
             <div class="content">
                 <h2 id="skills-title" data-i18n="skills">Habilidades</h2>
                 <div class="resume-content">
-                    <div>
-                        <h3 data-i18n="frontend">Front-end</h3>
+                    <div class="current-skills">
+                        <h3 data-i18n="currentFocus">Foco atual</h3>
                         <ul class="skill-list">
-                            <li>HTML, CSS &amp; JavaScript
-                                <span class="skill-icons" aria-hidden="true">
-                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" width="25" height="25" alt="" loading="lazy">
-                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" width="25" height="25" alt="" loading="lazy">
-                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" width="25" height="25" alt="" loading="lazy">
-                                </span>
+                            <li>
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/angular/angular-original.svg" width="32" height="32" alt="" loading="lazy">
+                                <div><h4>Angular</h4><p data-i18n="frontend">Front-end</p></div>
                             </li>
-                            <li>React <span class="skill-icons" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" width="25" height="25" alt="" loading="lazy"></span></li>
+                            <li>
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg" width="32" height="32" alt="" loading="lazy">
+                                <div><h4>Spring Boot</h4><p data-i18n="backend">Back-end</p></div>
+                            </li>
+                            <li>
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/googlecloud/googlecloud-original.svg" width="32" height="32" alt="" loading="lazy">
+                                <div><h4>GCP</h4><p>Google Cloud</p></div>
+                            </li>
                         </ul>
                     </div>
                     <div>
-                        <h3 data-i18n="backend">Back-end e frameworks</h3>
+                        <h3 data-i18n="previousExperience">Experiência anterior</h3>
                         <ul class="skill-list">
-                            <li>JavaScript <span class="skill-icons" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" width="25" height="25" alt="" loading="lazy"></span></li>
-                            <li>Python / Django <span class="skill-icons" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" width="25" height="25" alt="" loading="lazy"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/django/django-plain.svg" width="25" height="25" alt="" loading="lazy"></span></li>
-                            <li>PHP / Laravel <span class="skill-icons" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg" width="25" height="25" alt="" loading="lazy"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/laravel/laravel-original.svg" width="25" height="25" alt="" loading="lazy"></span></li>
-                            <li>Java / Spring <span class="skill-icons" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" width="25" height="25" alt="" loading="lazy"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg" width="25" height="25" alt="" loading="lazy"></span></li>
-                            <li>C# <span class="skill-icons" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/csharp/csharp-original.svg" width="25" height="25" alt="" loading="lazy"></span></li>
+                            <li>
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" width="32" height="32" alt="" loading="lazy">
+                                <div><h4>Python</h4><p>Django / Flask</p></div>
+                            </li>
+                            <li>
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/go/go-original.svg" width="32" height="32" alt="" loading="lazy">
+                                <div><h4>Go (Golang)</h4><p>Gin / Gorilla</p></div>
+                            </li>
                         </ul>
                     </div>
                 </div>
@@ -108,7 +115,6 @@
                 <p id="projects-status" role="status" data-i18n="loadingProjects">Carregando projetos…</p>
                 <button id="retry-projects" class="action-button" type="button" hidden data-i18n="retry">Tentar novamente</button>
                 <div id="github-projects" class="projects-grid" aria-busy="true"></div>
-                <a class="github-link" href="https://github.com/gusthls" target="_blank" rel="noopener noreferrer" data-i18n="viewGithub">Ver perfil no GitHub</a>
                 <noscript>Ative o JavaScript para carregar a lista de projetos. / Enable JavaScript to load the project list.</noscript>
             </div>
         </section>
@@ -117,8 +123,8 @@
             <div class="content">
                 <h2 id="contact-title" data-i18n="contact">Contato</h2>
                 <ul class="contact-links">
-                    <li><a href="mailto:gustavohls.dev@gmail.com"><i class="bx bx-envelope" aria-hidden="true"></i> <span data-i18n="emailText">E-mail:</span> gustavohls.dev@gmail.com</a></li>
-                    <li><a href="tel:+5511987670355"><i class="bx bx-phone" aria-hidden="true"></i> <span data-i18n="phoneText">Telefone:</span> +55 11 98767-0355</a></li>
+                    <li><a href="mailto:gustavohls.dev@gmail.com"><i class="bx bx-envelope" aria-hidden="true"></i><span data-i18n="contactEmail">E-mail</span></a></li>
+                    <li><a href="tel:+5511974542002"><i class="bx bx-phone" aria-hidden="true"></i><span data-i18n="contactPhone">Telefone</span></a></li>
                     <li><a href="https://github.com/gusthls" target="_blank" rel="noopener noreferrer"><i class="bx bxl-github" aria-hidden="true"></i> GitHub</a></li>
                 </ul>
             </div>
