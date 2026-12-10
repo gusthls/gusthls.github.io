@@ -1,6 +1,7 @@
 import { translations } from './translations.js';
 
 const sidebar = document.querySelector('.sidebar');
+const sidebarTooltip = document.getElementById('sidebar-tooltip');
 const menuToggle = document.querySelector('.toggle');
 const languageSwitch = document.getElementById('language-switch');
 const modeSwitch = document.querySelector('.mode');
@@ -15,6 +16,50 @@ let currentLanguage = 'pt';
 let typingTimer;
 let projects = [];
 let projectsState = 'loading';
+let tooltipTarget;
+let tooltipHideTimer;
+
+function hideSidebarTooltip() {
+    clearTimeout(tooltipHideTimer);
+    tooltipTarget?.removeAttribute('aria-describedby');
+    tooltipTarget = null;
+    sidebarTooltip.hidden = true;
+}
+
+function positionSidebarTooltip() {
+    if (!tooltipTarget) return;
+    const targetBounds = tooltipTarget.getBoundingClientRect();
+    const menuBounds = document.querySelector('.menu-bar').getBoundingClientRect();
+    if (targetBounds.bottom <= menuBounds.top || targetBounds.top >= menuBounds.bottom) {
+        hideSidebarTooltip();
+        return;
+    }
+    const left = sidebar.getBoundingClientRect().right + 12;
+    sidebarTooltip.style.left = `${left}px`;
+    sidebarTooltip.style.maxWidth = `calc(100vw - ${left + 12}px)`;
+    sidebarTooltip.style.top = `${Math.max(8, Math.min(
+        targetBounds.top + (targetBounds.height - sidebarTooltip.offsetHeight) / 2,
+        window.innerHeight - sidebarTooltip.offsetHeight - 8
+    ))}px`;
+}
+
+function showSidebarTooltip(target) {
+    hideSidebarTooltip();
+    if (!sidebar.classList.contains('close')) return;
+    tooltipTarget = target;
+    sidebarTooltip.textContent = target.querySelector('.nav-text').textContent;
+    sidebarTooltip.lang = target.lang || document.documentElement.lang;
+    sidebarTooltip.hidden = false;
+    target.setAttribute('aria-describedby', sidebarTooltip.id);
+    positionSidebarTooltip();
+}
+
+function scheduleTooltipHide() {
+    clearTimeout(tooltipHideTimer);
+    if (document.activeElement !== tooltipTarget) {
+        tooltipHideTimer = setTimeout(hideSidebarTooltip, 150);
+    }
+}
 
 function readPreference(key) {
     try {
@@ -34,6 +79,7 @@ function savePreference(key, value) {
 }
 
 function updateMenu(expanded) {
+    hideSidebarTooltip();
     sidebar.classList.toggle('close', !expanded);
     menuToggle.setAttribute('aria-expanded', String(expanded));
     menuToggle.setAttribute('aria-label', translations[currentLanguage][expanded ? 'collapseMenu' : 'expandMenu']);
@@ -45,6 +91,7 @@ function updateTheme(dark) {
     modeSwitch.setAttribute('aria-label', translations[currentLanguage].darkMode);
     modeSwitch.querySelector('.mode-text').textContent = translations[currentLanguage][dark ? 'lightMode' : 'darkMode'];
     modeSwitch.querySelector('.icon').className = `bx ${dark ? 'bx-sun' : 'bx-moon'} icon`;
+    if (tooltipTarget === modeSwitch) showSidebarTooltip(modeSwitch);
 }
 
 function startTyping() {
@@ -107,6 +154,7 @@ function renderProjects() {
 }
 
 function applyLanguage(language) {
+    const previousTooltipTarget = tooltipTarget;
     currentLanguage = language;
     const messages = translations[language];
     document.documentElement.lang = messages.locale;
@@ -123,6 +171,7 @@ function applyLanguage(language) {
     updateTheme(document.body.classList.contains('dark'));
     startTyping();
     renderProjects();
+    if (previousTooltipTarget) showSidebarTooltip(previousTooltipTarget);
 }
 
 async function loadProjects() {
@@ -158,14 +207,27 @@ async function loadProjects() {
 }
 
 menuToggle.addEventListener('click', () => updateMenu(sidebar.classList.contains('close')));
-sidebar.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && !sidebar.classList.contains('close')) {
+document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    hideSidebarTooltip();
+    if (sidebar.contains(document.activeElement) && !sidebar.classList.contains('close')) {
         updateMenu(false);
         menuToggle.focus();
     }
 });
+sidebar.querySelectorAll('.menu-links a, .menu-links button, .mode').forEach(target => {
+    target.addEventListener('pointerenter', () => showSidebarTooltip(target));
+    target.addEventListener('pointerleave', scheduleTooltipHide);
+    target.addEventListener('focus', () => showSidebarTooltip(target));
+    target.addEventListener('blur', scheduleTooltipHide);
+});
+sidebarTooltip.addEventListener('pointerenter', () => clearTimeout(tooltipHideTimer));
+sidebarTooltip.addEventListener('pointerleave', scheduleTooltipHide);
+window.addEventListener('resize', hideSidebarTooltip);
+window.addEventListener('scroll', positionSidebarTooltip, { capture: true, passive: true });
 sidebar.querySelectorAll('a[href^="#"]').forEach(link => {
     link.addEventListener('click', () => {
+        hideSidebarTooltip();
         if (window.matchMedia('(max-width: 600px)').matches) updateMenu(false);
     });
 });
